@@ -115,3 +115,18 @@ td a[aria-current=true] { font-weight: 750; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 版本化变更单：徽标、标签与提示 */
+.version-badge, .version-tag { display: inline-flex; align-items: center; gap: .35rem; padding: .18rem .55rem; border-radius: var(--radius); font-size: .82rem; font-weight: 650; }
+.version-badge { background: var(--tint); color: var(--ink); }
+.version-badge.version-active { background: var(--accent); color: var(--on-accent); }
+.version-badge.version-pending { outline: .12rem solid var(--signal); color: var(--signal); background: var(--surface); }
+.version-badge.version-rejected { text-decoration: line-through; color: var(--signal); }
+.version-badge.version-retired { color: var(--muted); }
+.version-tag { background: var(--surface); border-inline-start: .18rem solid var(--accent); }
+.version-tag em { font-style: normal; color: var(--signal); font-size: .78rem; }
+.metrics.compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.metrics.compact dd { font-size: 1.05rem; font-weight: 650; }
+.field.inline { flex-direction: row; align-items: center; gap: .45rem; }
+.field.inline input { width: auto; }
+.hint { color: var(--signal); background: var(--surface); border-inline-start: .2rem solid var(--signal); padding: .6rem .8rem; }

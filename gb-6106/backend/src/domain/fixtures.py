@@ -1,3 +1,28 @@
+import base64
+
+from .page import HEADER_BYTES, SLOT_BYTES, SlottedPage
+
+
+def _snapshot_fixture():
+    """构造一份检修带回的收页副本：含删除空洞与扩写迁移留下的碎片。"""
+    page = SlottedPage(224)
+    page.insert("GM-201", "06:40 C4#05 首件合格；模温 181C".encode())
+    page.insert("GM-202", "06:48 C4#05 空跑，传感器抖动".encode())
+    page.insert("GM-203", "06:55 C4#05 更换侧压块".encode())
+    page.update("GM-201", "06:40 C4#05 首件合格；模温 181C。08:05 裂纹复测通过，主管盖印。".encode())
+    page.delete("GM-202")
+    directory = []
+    for index, item in enumerate(page.slots):
+        directory.append(None if item is None
+                         else {"offset": item.offset, "length": item.length, "key": item.key})
+    return {
+        "page_size": page.size,
+        "free_boundary": HEADER_BYTES + SLOT_BYTES * len(page.slots),
+        "slot_directory": directory,
+        "raw_bytes": base64.b64encode(bytes(page.data)).decode("ascii"),
+    }
+
+
 FIXTURES = [
     {
         "code": "GM-C4-P07",
@@ -26,6 +51,18 @@ FIXTURES = [
                 {"op": "update", "key": "GM-141", "note": "D2 已换块"},
                 {"op": "compact"},
             ]
+        },
+    },
+    {
+        "code": "GM-C4-P11",
+        "title": "C4 五号模具检修带回页副本",
+        "description": "从收页副本原样复演：保留原槽号、偏移与碎片，再补录清班履历并压实核对。",
+        "payload": {
+            "snapshot": _snapshot_fixture(),
+            "operations": [
+                {"op": "insert", "key": "GM-204", "note": "08:22 C4#05 模具清班，待质保签收"},
+                {"op": "compact"},
+            ],
         },
     },
 ]

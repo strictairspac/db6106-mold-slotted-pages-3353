@@ -27,3 +27,5 @@ class CaseEntry(CaseInput):
     id: int
     code: str
     created_by: str
+    active_version: int | None = None
+    pending_version: int | None = None
